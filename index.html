@@ -21,11 +21,71 @@ main{overflow-x:clip}
 textarea{box-shadow:inset 0 5px 12px #0008;border-radius:8px}
 .note{margin-top:42px}
 @media(max-width:800px){.scene-status{top:450px}.world-controls{bottom:20px}.scene-caption{bottom:78px;font-size:8px;max-width:90px}.hero-copy{top:92px}.hero-copy h1{font-size:min(15vw,89px)}.desk{padding:16px}.mission-card{margin-right:12px}#places{right:4%}#places a{font-size:10px;padding:6px}}
+
+.station{position:relative;z-index:1;text-align:center;margin:0 0 18px}
+#choose,#routes a{display:block;background:#291d32;color:var(--cream);border:1px solid #967ca9;border-radius:10px;padding:12px;font-size:14px;box-shadow:0 4px #090410}
+#choose{background:var(--acid);color:#170c22;font-weight:700;margin:auto;max-width:100%}
+#routes:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-top:16px}
+#routes a:hover,#routes a:focus-visible{background:var(--pink);color:#170c22}
+#mission-note{scroll-margin-top:180px}
+#car:focus-visible{outline-offset:-4px}
 </style></head><body><header class="top"><a href="#top" class="logo">ISAIAH<span>✳</span>WORLD</a><div class="top-right"><span class="mono">A HUMAN FOR YOUR NEXT MISSION</span><a class="top-link mono" href="#contact">GET IN TOUCH ↗</a></div></header><main id="top"><section class="hero" aria-label="Interactive 3D introduction"><canvas id="world" aria-label="3D observatory. Drag to rotate; select a floating object to explore a section of the website."></canvas><nav id="places" aria-label="Orbit destinations"><a href="#missions">Missions</a><a href="#brief">Brief</a><a href="#about">About</a><a href="#contact">Contact</a></nav><div class="fallback" aria-hidden="true">✳</div><div class="hero-copy"><div class="eyebrow mono">TRANSMITTING GOOD ENERGY</div><h1>WORK<br>GETS<br><em>WEIRD.</em></h1><p>Hi, I'm Isaiah. Welcome to my little universe of useful ideas, helping hands, and getting things done.</p><a class="button" href="#missions">EXPLORE MY MISSIONS <span>↘</span></a></div><div class="scene-status mono" id="scene-status">LOADING THE UNIVERSE</div><div class="world-controls" aria-label="3D view controls"><button id="rotate-left" aria-label="Rotate world left">↶</button><button id="rotate-right" aria-label="Rotate world right">↷</button><button id="reset-world" aria-label="Reset world view">⌂</button></div><div class="scene-caption mono"><span><strong>✳ DRAG TO ORBIT</strong> / SELECT A FLOATING OBJECT</span><span>THE ODD JOB OBSERVATORY / EST. NOW</span></div></section><div class="ticker"><div>✳ ONE HUMAN, MANY POSSIBILITIES &nbsp;&nbsp; ✳ LESS BUSY, MORE BRILLIANT &nbsp;&nbsp; ✳ GOOD ENERGY, GREAT SUPPORT &nbsp;&nbsp; ✳ ONE HUMAN, MANY POSSIBILITIES &nbsp;&nbsp; ✳ LESS BUSY, MORE BRILLIANT &nbsp;&nbsp; ✳ GOOD ENERGY, GREAT SUPPORT &nbsp;&nbsp;</div></div><section class="section wrap" id="missions"><div class="section-top"><div><span class="mono" style="color:var(--acid)">01 / THE MISSION SELECTOR</span><h2>What's the<br>mission?</h2></div><p>Every project is its own little universe. Pick a scenario to explore the kind of support we can discuss.</p></div><div class="mission-layout"><div class="tabs" role="tablist" aria-label="Choose a work scenario"><button class="tab active" role="tab" aria-selected="true" data-key="organize"><small class="mono">01 / ADMIN</small><b>Make order ↗</b></button><button class="tab" role="tab" aria-selected="false" data-key="research"><small class="mono">02 / RESEARCH</small><b>Find the details ↗</b></button><button class="tab" role="tab" aria-selected="false" data-key="support"><small class="mono">03 / SUPPORT</small><b>Keep it moving ↗</b></button><button class="tab" role="tab" aria-selected="false" data-key="custom"><small class="mono">04 / YOUR IDEA</small><b>Something else ↗</b></button></div><div class="mission-card" role="tabpanel" aria-live="polite"><div><span class="tag mono" id="tag">MISSION 01 / ADMIN</span><h3 id="title">A little more<br>order, please.</h3><p id="desc">When the inbox is overflowing and the calendar has a mind of its own, a little organization goes a long way.</p><div class="chips" id="chips"><span>EMAIL ORGANIZATION</span><span>CALENDAR SUPPORT</span><span>DATA ENTRY</span></div></div><div class="mission-orb" id="mission-orb" aria-hidden="true">✳</div></div></div><section class="brief" id="brief">
-<div class="garage"><canvas id="car" aria-label="A pink delivery car carrying your brief"></canvas>
+<div class="garage"><canvas id="car" role="button" tabindex="0" aria-controls="routes" aria-expanded="false" aria-label="Choose a destination. Drag to rotate the car."></canvas>
 <span class="mono">Drag to turn</span><button class="mono" id="drive">Replay drive ?</button></div>
-<div class="desk"><label for="mission-note" class="mono">BUILD YOUR OWN MISSION BRIEF ↓</label><div class="ideas"><button type="button" data-idea="I need help organizing my inbox and calendar.">+ INBOX & CALENDAR</button><button type="button" data-idea="I need help gathering and organizing information.">+ RESEARCH</button><button type="button" data-idea="I need support with everyday tasks.">+ DAILY TASKS</button></div><textarea id="mission-note" placeholder="Tell me a little about your project..."></textarea><div class="brief-actions"><button class="button" id="copy-brief">COPY MISSION BRIEF ↗</button><button class="plain" id="clear-note">Clear</button><span class="mono" id="count">0 CHARACTERS</span></div><p class="status" id="brief-status" role="status"></p></div></section><p class="note mono">COPY YOUR BRIEF, THEN PASTE IT INTO YOUR MESSAGE TO ISAIAH.</p></section><section id="about" class="about section"><div class="wrap about-inner"><div><span class="mono">02 / THE HUMAN BEHIND THE PLANETS</span><h2>Hi, I'm<br>Isaiah.<br><span>Let's make<br>it happen.</span></h2></div><div class="about-copy"><span class="mono">✳ AN EXTRA SET OF HANDS</span><p>I'm a virtual assistant who likes bringing clarity to the busy stuff and a thoughtful approach to whatever comes next.</p><p>One task or a whole project, I'm ready to listen, learn, and get to work.</p><span class="mono">CLEAR COMMUNICATION / ATTENTION TO DETAIL / CAN-DO ATTITUDE</span></div></div></section><section class="contact section wrap" id="contact"><span class="mono" style="color:var(--pink)">03 / SEND A TRANSMISSION</span><h2>GOT A MISSION?<br><span>LET'S TALK.</span></h2><p>Big idea, small task, or something in between. I'm all ears.</p><div class="contact-cards"><div class="contact-card"><small class="mono">EMAIL / PLACEHOLDER</small>your@email.com</div><div class="contact-card"><small class="mono">PHONE / PLACEHOLDER</small>Your phone number</div><div class="contact-card"><small class="mono">UPWORK / PLACEHOLDER</small>Your profile link</div></div><button class="button" id="copy-contact">COPY A MESSAGE FOR ISAIAH ↗</button><p class="status" id="contact-status" role="status"></p></section></main><footer class="footer mono"><span>ISAIAH✳WORLD / MADE FOR WHAT'S NEXT</span><a href="#top">BACK TO THE TOP ↑</a></footer><script>
+<div class="station">
+<button id="choose" aria-controls="routes" aria-expanded="false">Tap the car or choose a destination ?</button>
+<nav id="routes" aria-label="Car destinations" hidden>
+<a href="#missions" data-job="organize">01 / Admin</a>
+<a href="#missions" data-job="research">02 / Research</a>
+<a href="#missions" data-job="support">03 / Support</a>
+<a href="#mission-note">Write a brief</a>
+<a href="#about">Meet Isaiah</a>
+<a href="#contact">Contact</a>
+</nav>
+</div><div class="desk"><label for="mission-note" class="mono">BUILD YOUR OWN MISSION BRIEF ↓</label><div class="ideas"><button type="button" data-idea="I need help organizing my inbox and calendar.">+ INBOX & CALENDAR</button><button type="button" data-idea="I need help gathering and organizing information.">+ RESEARCH</button><button type="button" data-idea="I need support with everyday tasks.">+ DAILY TASKS</button></div><textarea id="mission-note" placeholder="Tell me a little about your project..."></textarea><div class="brief-actions"><button class="button" id="copy-brief">COPY MISSION BRIEF ↗</button><button class="plain" id="clear-note">Clear</button><span class="mono" id="count">0 CHARACTERS</span></div><p class="status" id="brief-status" role="status"></p></div></section><p class="note mono">COPY YOUR BRIEF, THEN PASTE IT INTO YOUR MESSAGE TO ISAIAH.</p></section><section id="about" class="about section"><div class="wrap about-inner"><div><span class="mono">02 / THE HUMAN BEHIND THE PLANETS</span><h2>Hi, I'm<br>Isaiah.<br><span>Let's make<br>it happen.</span></h2></div><div class="about-copy"><span class="mono">✳ AN EXTRA SET OF HANDS</span><p>I'm a virtual assistant who likes bringing clarity to the busy stuff and a thoughtful approach to whatever comes next.</p><p>One task or a whole project, I'm ready to listen, learn, and get to work.</p><span class="mono">CLEAR COMMUNICATION / ATTENTION TO DETAIL / CAN-DO ATTITUDE</span></div></div></section><section class="contact section wrap" id="contact"><span class="mono" style="color:var(--pink)">03 / SEND A TRANSMISSION</span><h2>GOT A MISSION?<br><span>LET'S TALK.</span></h2><p>Big idea, small task, or something in between. I'm all ears.</p><div class="contact-cards"><div class="contact-card"><small class="mono">EMAIL / PLACEHOLDER</small>your@email.com</div><div class="contact-card"><small class="mono">PHONE / PLACEHOLDER</small>Your phone number</div><div class="contact-card"><small class="mono">UPWORK / PLACEHOLDER</small>Your profile link</div></div><button class="button" id="copy-contact">COPY A MESSAGE FOR ISAIAH ↗</button><p class="status" id="contact-status" role="status"></p></section></main><footer class="footer mono"><span>ISAIAH✳WORLD / MADE FOR WHAT'S NEXT</span><a href="#top">BACK TO THE TOP ↑</a></footer><script>
 const missions={organize:{tag:'MISSION 01 / ADMIN',title:'A little more<br>order, please.',desc:'When the inbox is overflowing and the calendar has a mind of its own, a little organization goes a long way.',chips:['EMAIL ORGANIZATION','CALENDAR SUPPORT','DATA ENTRY'],icon:'✳'},research:{tag:'MISSION 02 / RESEARCH',title:'Let’s get into<br>the details.',desc:'Need information gathered, sorted, and made easier to use? Let’s turn a messy question into a clearer starting point.',chips:['ONLINE RESEARCH','INFORMATION GATHERING','SPREADSHEETS'],icon:'⌕'},support:{tag:'MISSION 03 / SUPPORT',title:'Keep the good<br>stuff moving.',desc:'There are a hundred little tasks behind a productive day. Let’s talk about the ones you could use a hand with.',chips:['TASK FOLLOW-UP','SCHEDULING','GENERAL SUPPORT'],icon:'↗'},custom:{tag:'MISSION 04 / YOUR IDEA',title:'Something else<br>in mind?',desc:'Every project is different. Tell me what you’re working on and we can find the right way to collaborate.',chips:['ONE-TIME TASKS','ONGOING SUPPORT','LET’S TALK'],icon:'☺'}};function selectMission(key,scroll){const m=missions[key];if(!m)return;document.querySelectorAll('.tab').forEach(b=>{const active=b.dataset.key===key;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});document.getElementById('tag').textContent=m.tag;document.getElementById('title').innerHTML=m.title;document.getElementById('desc').textContent=m.desc;document.getElementById('chips').innerHTML=m.chips.map(x=>'<span>'+x+'</span>').join('');document.getElementById('mission-orb').textContent=m.icon;if(scroll)document.getElementById('missions').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}document.querySelectorAll('.tab').forEach((button,index,tabs)=>{button.addEventListener('click',()=>selectMission(button.dataset.key,false));button.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();let next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click()})});const note=document.getElementById('mission-note');function updateCount(){document.getElementById('count').textContent=note.value.length+' CHARACTERS'}note.addEventListener('input',updateCount);document.querySelectorAll('[data-idea]').forEach(b=>b.addEventListener('click',()=>{note.value+=(note.value.trim()?'\n':'')+b.dataset.idea;updateCount();note.focus()}));document.getElementById('clear-note').addEventListener('click',()=>{note.value='';updateCount();note.focus()});async function copy(text,id){try{await navigator.clipboard.writeText(text);document.getElementById(id).textContent='Copied! Paste it into a message to Isaiah.'}catch(e){document.getElementById(id).textContent=text}}document.getElementById('copy-brief').addEventListener('click',()=>{const selected=document.querySelector('.tab.active b').textContent.replace(' ↗','');copy('Hi Isaiah! I’m interested in '+selected+'. '+(note.value.trim()?'Here is what I need help with: '+note.value.trim():'Could we talk about my project?'),'brief-status')});document.getElementById('copy-contact').addEventListener('click',()=>copy('Hi Isaiah! I’d love to talk about an opportunity and see how we can work together.','contact-status'));
+
+const chooser=document.querySelector('#choose'),routes=document.querySelector('#routes'),vehicle=document.querySelector('#car');
+function showRoutes(open){
+ routes.hidden=!open;
+ for(const control of [vehicle,chooser])control.setAttribute('aria-expanded',String(open));
+ chooser.textContent=open?'Where to?   ?':'Tap the car or choose a destination ?';
+ if(open)routes.scrollIntoView({block:'nearest'});
+}
+chooser.onclick=()=>showRoutes(routes.hidden);
+vehicle.onkeydown=e=>{
+ if(['Enter',' '].includes(e.key)){e.preventDefault();showRoutes(true);routes.firstElementChild.focus()}
+};
+let origin;
+vehicle.addEventListener('pointerdown',e=>origin=[e.clientX,e.clientY]);
+vehicle.addEventListener('pointermove',e=>{
+ if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])>6)origin=null;
+});
+vehicle.addEventListener('pointercancel',()=>origin=null);
+vehicle.addEventListener('pointerup',()=>{if(origin)showRoutes(routes.hidden);origin=null});
+document.querySelector('.brief').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!routes.hidden){showRoutes(false);chooser.focus()}
+});
+let depart=arrive=>arrive(),traveling=false;
+routes.addEventListener('click',e=>{
+ const link=e.target.closest('a');
+ if(!link||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();
+ if(traveling)return;
+ traveling=true;
+ chooser.textContent='Driving to '+link.textContent+'?';
+ depart(()=>{
+  traveling=false;
+  if(link.dataset.job)selectMission(link.dataset.job,false);
+  showRoutes(false);
+  const destination=document.querySelector(link.hash);
+  const focus=link.dataset.job?document.querySelector('.tab.active'):destination;
+  if(focus.tagName==='SECTION')focus.tabIndex=-1;
+  focus.focus({preventScroll:true});
+  location.hash=link.hash;
+  destination.scrollIntoView({block:'start'});
+ });
+});
 </script><script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const canvas=document.querySelector('#world'),status=document.querySelector('#scene-status'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){status.textContent='3D UNAVAILABLE / EXPLORE BELOW';throw e}document.body.classList.add('webgl-ready');renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,0,13);scene.add(new THREE.HemisphereLight(0xffe5ff,0x362049,2));const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(-4,7,9);scene.add(light);const root=new THREE.Group();scene.add(root);const center=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,2),new THREE.MeshStandardMaterial({color:0xff78ad,roughness:.35,metalness:.25,flatShading:true}));root.add(center);const core=new THREE.Mesh(new THREE.TorusGeometry(1.92,.035,12,160),new THREE.MeshStandardMaterial({color:0xd8ff39,metalness:.45,roughness:.28}));core.rotation.set(1.1,.35,.3);root.add(core);const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.22,.012,8,160),new THREE.MeshStandardMaterial({color:0xbda5ff,metalness:.5}));ring2.rotation.set(.45,1.05,.2);root.add(ring2);const ring3=new THREE.Mesh(new THREE.TorusGeometry(2.66,.012,8,160),new THREE.MeshStandardMaterial({color:0xffca8c}));ring3.rotation.set(1.3,-.35,.55);root.add(ring3);const keys=['organize','research','support','custom'],colors=[0xd8ff39,0x9be4e0,0xffbf79,0xc6afff],geo=[new THREE.OctahedronGeometry(.44,0),new THREE.TorusKnotGeometry(.28,.1,80,12),new THREE.DodecahedronGeometry(.43,0),new THREE.IcosahedronGeometry(.4,0)];const links=[...document.querySelectorAll('#places a')];
@@ -90,15 +150,24 @@ function resizeRoad(){
  view.top=view.right*h/w;view.bottom=-view.top;view.updateProjectionMatrix();
  paint();
 }
+let leaving=false;
 function paint(){
  cancelAnimationFrame(frame);
- const t=!start?1:Math.min(1,(performance.now()-start)/1750);
- car.position.x=-(view.right*1.3+3)*(1-t)**3;
+ const t=!start?1:Math.min(1,(performance.now()-start)/(leaving?650:1750));
+ car.position.x= (view.right*1.3+3)*(leaving?t*t:-((1-t)**3));
  car.rotation.y=spin;wheels.forEach(w=>w.rotation.z=-car.position.x/.46);
  roadRenderer.render(yard,view);
  if(active&&t<1)frame=requestAnimationFrame(paint);
 }
-function drive(){start=performance.now();spin=0;paint()}
+depart=arrive=>{
+ if(reduced)return arrive();
+ leaving=true;spin=0;start=performance.now();paint();
+ setTimeout(()=>{
+  arrive();
+  leaving=false;start=performance.now();paint();
+ },680);
+};
+function drive(){if(leaving)return;start=performance.now();spin=0;paint()}
 new ResizeObserver(resizeRoad).observe(roadCanvas);
 new IntersectionObserver(([entry])=>{
  active=entry.isIntersecting;
